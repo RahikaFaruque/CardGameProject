@@ -1,0 +1,22 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package ca.sheridancollege.project.blackjack;
+import ca.sheridancollege.project.*;
+
+/**
+ *
+ * @author rahik
+ */
+public class BlackjackPlayer extends Player {
+    private Hand hand;
+    public BlackjackPlayer(String name, Hand hand) {
+        super(name);
+        this.hand = hand;
+    }
+    
+    public void hit(PlayingCard card) {
+        hand.addCard(card);
+    }
+}
