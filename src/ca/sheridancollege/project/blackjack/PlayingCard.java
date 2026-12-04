@@ -20,10 +20,11 @@ public class PlayingCard extends Card {
     public PlayingCard(Value value, Suit suit) {
         this.suit = suit;
         this.value = value;
+        this.v = setInitV(this.value);
     }
     
-    public int getV() {
-        switch (this.value) {
+    private int setInitV(Value value) {
+        switch (value) {
             case TWO:
                 return 2;
             case THREE:
@@ -54,6 +55,14 @@ public class PlayingCard extends Card {
     
     public void setV(int v) {
         this.v = v;
+    }
+    
+    public Value getValue() {
+        return this.value;
+    }
+    
+    public Suit getSuit() {
+        return this.suit;
     }
     
     @Override

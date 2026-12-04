@@ -10,4 +10,13 @@ package ca.sheridancollege.project.blackjack;
  */
 public class BlackjackDealer extends BlackjackPlayer {
     
+    public BlackjackDealer(Hand hand) {
+        super("Dealer", hand);
+    }
+    
+    @Override
+    public void play ()
+    {
+        
+    }
 }

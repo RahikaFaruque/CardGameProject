@@ -16,7 +16,12 @@ public class BlackjackPlayer extends Player {
         this.hand = hand;
     }
     
-    public void hit(PlayingCard card) {
+    private void hit(PlayingCard card) {
         hand.addCard(card);
+    }
+    
+    @Override
+    public void play() {
+        
     }
 }

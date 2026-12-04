@@ -12,11 +12,22 @@ import java.util.ArrayList;
  */
 public class Deck extends GroupOfCards {
     private ArrayList<PlayingCard> deck = new ArrayList<PlayingCard>();
-    public Deck(){
+    private static Deck object = null;
+    
+    private Deck(){
         for (int i = 0; i < Suit.values().length; i++) {
             for (int j = 0; j < Value.values().length; j++) {
                 deck.add(new PlayingCard(Value.values()[j], Suit.values()[i]));
             }
         }
+    }
+    
+    public static Deck getInstance()
+    {
+        if (object == null)
+        {
+            object = new Deck();
+        }
+        return object;
     }
 }
