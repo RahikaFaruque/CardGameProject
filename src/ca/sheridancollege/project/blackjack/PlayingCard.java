@@ -57,6 +57,10 @@ public class PlayingCard extends Card {
         this.v = v;
     }
     
+    public int getV() {
+        return this.v;
+    }
+    
     public Value getValue() {
         return this.value;
     }

@@ -14,6 +14,7 @@ import java.util.Collections;
  *
  * @author dancye
  * @author Paul Bonenfant Jan 2020
+ * @modifier Rahika Faruque Dec 2026
  */
 public class GroupOfCards {
 
@@ -21,11 +22,10 @@ public class GroupOfCards {
     private ArrayList<Card> cards;
     private int size = cards.size(); //the size of the grouping
     
-    /*
     public GroupOfCards(int size) {
         this.size = size;
+        this.cards = new ArrayList<>(); //modified starter code to initialize
     }
-    */
 
     /**
      * A method that will get the group of cards as an ArrayList

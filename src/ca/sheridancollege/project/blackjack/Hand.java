@@ -4,30 +4,26 @@
  */
 package ca.sheridancollege.project.blackjack;
 import ca.sheridancollege.project.*;
-import java.util.ArrayList;
 
 /**
  *
  * @author rahik
  */
 public class Hand extends GroupOfCards {
-    private ArrayList<PlayingCard> hand = new ArrayList<PlayingCard>();
     private int total = 0;
-    private boolean hasAceEqOne = false;
     
-    public void addCard(PlayingCard card) {
-        hand.add(card);
-        if (total > 21 && !hasAceEqOne)
-        {
-            card.setV(1);
-            hasAceEqOne = true;
-        }
+    public Hand() {
+        super(11); // the theoretical maximum number of cards in a blackjack hand
+        // int size exists as a property in the given starter code for GroupOfCards
     }
     
     public void calcHand() {
-        for (PlayingCard c : hand)
+        for (Card c : getCards())
         {
-            total = total + c.getV();
+            PlayingCard blackjackCard = (PlayingCard) c;
+            total = total + blackjackCard.getV();
         }
     }
+    
+    
 }
