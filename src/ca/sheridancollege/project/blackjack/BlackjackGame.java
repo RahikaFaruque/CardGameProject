@@ -40,6 +40,13 @@ public class BlackjackGame extends Game {
     @Override
     public void play() {
         dealInitialCards();
+        System.out.println("Cards are dealt!");
+        System.out.println(player.getName() + " has a " + player.getHand().getCards().get(0)
+                + " and a " + player.getHand().getCards().get(1)
+                + "\nTotal: " + player.getHand().getTotal());
+        System.out.println(dealer.getName() + " has " + dealer.getHand().getCards().get(0)
+                + "and a [HIDDEN CARD]"
+                + "\nTotal: " + dealer.getHand().getTotal());
     }
     
     @Override

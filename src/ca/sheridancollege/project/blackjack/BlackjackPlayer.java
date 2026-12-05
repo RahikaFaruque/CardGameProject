@@ -28,7 +28,7 @@ public class BlackjackPlayer extends Player {
         return this.status;
     }
     
-    private void updateStatus() {
+    protected void updateStatus() {
         if (hand.getTotal() > 21) {
             status = PlayerStatus.BUST;
         }
