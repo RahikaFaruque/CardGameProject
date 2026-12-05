@@ -20,16 +20,36 @@ public class BlackjackGame extends Game {
         super("Blackjack");
         this.player = player;
         this.dealer = dealer;
+        this.deck = Deck.getInstance();
         
         getPlayers().add(player);
         getPlayers().add(dealer);
     }
     
-    public void play() {
-        
+    public Deck getDeck() {
+        return deck;
     }
     
+    public void dealInitialCards() {
+        player.hit(dealer.dealCard(deck));
+        dealer.hit(dealer.dealCard(deck));
+        player.hit(dealer.dealCard(deck));
+        dealer.hit(dealer.dealCard(deck));
+    }
+    
+    @Override
+    public void play() {
+        dealInitialCards();
+    }
+    
+    @Override
     public void declareWinner() {
+        System.out.println("Game Over");
         
+        if (player.getStatus() == PlayerStatus.BUST) {
+            System.out.println("Dealer wins.");
+        } else if (dealer.getStatus() == PlayerStatus.BUST) {
+            System.out.println("Player wins.");
+        }
     }
 }
