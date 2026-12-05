@@ -20,7 +20,7 @@ public class GroupOfCards {
 
     //The group of cards, stored in an ArrayList
     private ArrayList<Card> cards;
-    private int size = cards.size(); //the size of the grouping
+    private int size; //the size of the grouping
     
     public GroupOfCards(int size) {
         this.size = size;
