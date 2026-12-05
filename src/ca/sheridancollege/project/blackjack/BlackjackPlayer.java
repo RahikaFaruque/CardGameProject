@@ -51,10 +51,7 @@ public class BlackjackPlayer extends Player {
     
     @Override
     public void play() {
-        if (this.action == Action.HIT) {
-            this.status = PlayerStatus.ACTIVE;
-        }
-        else if (this.action == Action.STAND) {
+         if (this.action == Action.STAND && this.status==PlayerStatus.ACTIVE) {
             this.status = PlayerStatus.STANDING;
         }
     }

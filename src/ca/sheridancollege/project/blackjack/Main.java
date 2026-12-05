@@ -17,11 +17,11 @@ public class Main {
         
         System.out.println("Let's play Blackjack!");
         System.out.print("Enter your name to start: ");
-        String playerName = scanner.next();
+        String playerName = scanner.nextLine();
         
         BlackjackPlayer player = new BlackjackPlayer(playerName, new Hand());
         BlackjackDealer dealer = new BlackjackDealer(new Hand());
-        BlackjackGame game = new BlackjackGame(player, dealer);
+        BlackjackGame game = new BlackjackGame(player, dealer,scanner);
         
         game.play(); //deal cards, hit() also does updateStatus()
         

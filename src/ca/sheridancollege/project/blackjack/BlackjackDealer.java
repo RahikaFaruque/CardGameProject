@@ -27,4 +27,27 @@ public class BlackjackDealer extends BlackjackPlayer {
             status = PlayerStatus.STANDING;
         }
     }
+    
+    public void play(Deck deck) {
+
+        updateStatus();
+
+        while (status == PlayerStatus.ACTIVE) {
+
+            if (hand.getTotal() >= 17) {
+
+                status = PlayerStatus.STANDING;
+                System.out.println("Dealer stands.");
+                break;
+            }
+
+            PlayingCard card = dealCard(deck);
+
+            hit(card);
+
+            System.out.println("Dealer hits and receives: " + card);
+
+            System.out.println("Dealer total: " + hand.getTotal());
+        }
+    }
 }

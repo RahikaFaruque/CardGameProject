@@ -4,22 +4,24 @@
  */
 package ca.sheridancollege.project.blackjack;
 import ca.sheridancollege.project.*;
-
+import java.util.Scanner;
 /**
  *
  * @author rahik
+ * @author gursimrat
  */
 public class BlackjackGame extends Game {
     
     private Deck deck;
     private BlackjackPlayer player;
     private BlackjackDealer dealer;
+    private Scanner scanner;
     
-    
-    public BlackjackGame(BlackjackPlayer player, BlackjackDealer dealer) {
+    public BlackjackGame(BlackjackPlayer player, BlackjackDealer dealer,Scanner scanner) {
         super("Blackjack");
         this.player = player;
         this.dealer = dealer;
+        this.scanner = scanner;
         this.deck = Deck.getInstance();
         
         getPlayers().add(player);
@@ -39,6 +41,7 @@ public class BlackjackGame extends Game {
     
     @Override
     public void play() {
+        System.out.println("Welcome to Blackjack!");
         dealInitialCards();
         System.out.println("Cards are dealt!");
         System.out.println(player.getName() + " has a " + player.getHand().getCards().get(0)
@@ -47,17 +50,131 @@ public class BlackjackGame extends Game {
         System.out.println(dealer.getName() + " has " + dealer.getHand().getCards().get(0)
                 + "and a [HIDDEN CARD]"
                 + "\nTotal: " + dealer.getHand().getTotal());
+        
+        int playerTotal = player.getHand().getTotal();
+        
+        //Player gets 21
+        if (playerTotal == 21) {
+
+            System.out.println("Blackjack!");
+
+            declareWinner();
+            return;
+        }
+
+        //Player busts
+        if (playerTotal > 21) {
+
+            declareWinner();
+            return;
+        }   
+        
+        while (player.getStatus() == PlayerStatus.ACTIVE) {
+
+            System.out.println("Your total: "
+                    + player.getHand().getTotal());
+
+            System.out.print("Choose Hit or Stand: ");
+
+            String choice = scanner.nextLine().trim();
+
+            if (choice.equalsIgnoreCase("hit")) {
+
+                player.setAction(Action.HIT);
+
+                // Draw a card
+                PlayingCard card = dealer.dealCard(deck);
+
+                player.hit(card);
+
+                System.out.println("You received: " + card);
+
+                System.out.println("Your new total: "
+                        + player.getHand().getTotal());
+
+                player.play();
+
+            }
+            else if (choice.equalsIgnoreCase("stand")) {
+
+                player.setAction(Action.STAND);
+
+                player.play();
+
+                System.out.println("You chose to stand.");
+
+            }
+            else {
+
+                System.out.println("Invalid choice. Enter Hit or Stand.");
+            }
+        }
+       
+        // Check whether player busted
+        if (player.getStatus() == PlayerStatus.BUST) {
+
+            declareWinner();
+            return;
+        }
+
+        // Check whether player reached 21
+        if (player.getStatus() == PlayerStatus.BLACKJACK) {
+
+            System.out.println("Blackjack!");
+
+            declareWinner();
+            return;
+        }   
+        
+    
+        //Reveal dealer's second card
+        System.out.println("Dealer reveals the hidden card:");
+
+        for (Card card : dealer.getHand().getCards()) {
+            System.out.println(card);
+        }
+
+        System.out.println("Dealer total: "
+                + dealer.getHand().getTotal());
+
+        // Step 6: Check dealer's initial total
+        if (dealer.getHand().getTotal() == 21) {
+
+            declareWinner();
+            return;
+        }
+
+        //Dealer hits until reaching 17
+        dealer.play(deck);    
+        
+        //Final Totals
+        System.out.println(player.getName() + "'s total: "
+                + player.getHand().getTotal());
+
+        System.out.println("Dealer's total: "
+                + dealer.getHand().getTotal());
+
+        //Declare winner
+        declareWinner(); 
     }
+    
+    
     
     @Override
     public void declareWinner() {
+        System.out.println("======================");
         System.out.println("Game Over");
+        System.out.println("======================");
         
         if (player.getStatus() == PlayerStatus.BUST) {
             System.out.println("Dealer wins.");
         } else if (dealer.getStatus() == PlayerStatus.BUST) {
             System.out.println("Player wins.");
-        } else if (player.hand.getTotal() > dealer.hand.getTotal()) {
+        }else if (dealer.getStatus() == PlayerStatus.BLACKJACK) {
+            System.out.println("Dealer wins with Blackjack!");
+        }else if (player.getStatus() == PlayerStatus.BLACKJACK) {
+            System.out.println("Player wins with Blackjack!");
+        }else if (player.hand.getTotal() > dealer.hand.getTotal()) {
             System.out.println("Player wins");
         } else if (dealer.hand.getTotal() > player.hand.getTotal()) {
             System.out.println("Dealer wins.");
