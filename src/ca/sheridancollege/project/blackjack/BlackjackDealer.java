@@ -21,6 +21,17 @@ public class BlackjackDealer extends BlackjackPlayer {
     @Override
     public void play ()
     {
-        
+        if (hand.getTotal() > 21) {
+            status = PlayerStatus.BUST;
+        }
+        else if (hand.getTotal() == 21) {
+            status = PlayerStatus.BLACKJACK;
+        }
+        else if (hand.getTotal() < 17) {
+            status = PlayerStatus.ACTIVE;
+        }
+        else {
+            status = PlayerStatus.STANDING;
+        }
     }
 }
