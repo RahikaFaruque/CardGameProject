@@ -11,4 +11,25 @@ import ca.sheridancollege.project.*;
  */
 public class BlackjackGame extends Game {
     
+    private Deck deck;
+    private BlackjackPlayer player;
+    private BlackjackDealer dealer;
+    
+    
+    public BlackjackGame(BlackjackPlayer player, BlackjackDealer dealer) {
+        super("Blackjack");
+        this.player = player;
+        this.dealer = dealer;
+        
+        getPlayers().add(player);
+        getPlayers().add(dealer);
+    }
+    
+    public void play() {
+        
+    }
+    
+    public void declareWinner() {
+        
+    }
 }
