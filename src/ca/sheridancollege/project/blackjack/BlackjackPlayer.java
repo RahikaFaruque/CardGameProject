@@ -11,14 +11,37 @@ import ca.sheridancollege.project.*;
  */
 public class BlackjackPlayer extends Player {
     protected Hand hand;
+    protected PlayerStatus status;
     
     public BlackjackPlayer(String name, Hand hand) {
         super(name);
         this.hand = hand;
+        this.status = PlayerStatus.ACTIVE;
     }
     
-    private void hit(PlayingCard card) {
+    public Hand getHand() {
+        return this.hand;
+    }
+    
+    public PlayerStatus getStatus() {
+        return this.status;
+    }
+    
+    private void updateStatus() {
+        if (hand.getTotal() > 21) {
+            status = PlayerStatus.BUST;
+        }
+        else if (hand.getTotal() == 21 ) {
+            status = PlayerStatus.BLACKJACK;
+        }
+        else {
+            status = PlayerStatus.ACTIVE;
+        }
+    }
+    
+    public void hit(PlayingCard card) {
         hand.addCard(card);
+        updateStatus();
     }
     
     @Override

@@ -41,4 +41,8 @@ public class Hand extends GroupOfCards {
         return total;
     }
     
+    public void addCard(PlayingCard card) {
+        getCards().add(card);
+        calcHand(); // immediately check if any ACEs need to be set to 1
+    }
 }
