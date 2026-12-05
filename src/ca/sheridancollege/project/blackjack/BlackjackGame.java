@@ -50,6 +50,12 @@ public class BlackjackGame extends Game {
             System.out.println("Dealer wins.");
         } else if (dealer.getStatus() == PlayerStatus.BUST) {
             System.out.println("Player wins.");
+        } else if (player.hand.getTotal() > dealer.hand.getTotal()) {
+            System.out.println("Player wins");
+        } else if (dealer.hand.getTotal() > player.hand.getTotal()) {
+            System.out.println("Dealer wins.");
+        } else {
+            System.out.println("It's a tie.");
         }
     }
 }
