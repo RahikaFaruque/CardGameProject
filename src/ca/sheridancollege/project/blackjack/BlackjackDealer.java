@@ -14,6 +14,10 @@ public class BlackjackDealer extends BlackjackPlayer {
         super("Dealer", hand);
     }
     
+    public PlayingCard dealCard(Deck deck) {
+        return (PlayingCard) deck.getCards().remove(0);
+    }
+    
     @Override
     public void play ()
     {

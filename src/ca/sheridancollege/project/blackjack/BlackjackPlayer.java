@@ -12,6 +12,7 @@ import ca.sheridancollege.project.*;
 public class BlackjackPlayer extends Player {
     protected Hand hand;
     protected PlayerStatus status;
+    private Action action;
     
     public BlackjackPlayer(String name, Hand hand) {
         super(name);
@@ -44,8 +45,17 @@ public class BlackjackPlayer extends Player {
         updateStatus();
     }
     
+    public void setAction(Action action) {
+        this.action = action;
+    }
+    
     @Override
     public void play() {
-        
+        if (this.action == Action.HIT) {
+            this.status = PlayerStatus.ACTIVE;
+        }
+        else if (this.action == Action.STAND) {
+            this.status = PlayerStatus.STANDING;
+        }
     }
 }
