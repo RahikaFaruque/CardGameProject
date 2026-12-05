@@ -10,7 +10,8 @@ import ca.sheridancollege.project.*;
  * @author rahik
  */
 public class BlackjackPlayer extends Player {
-    private Hand hand;
+    protected Hand hand;
+    
     public BlackjackPlayer(String name, Hand hand) {
         super(name);
         this.hand = hand;
