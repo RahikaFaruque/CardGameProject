@@ -175,7 +175,7 @@ public class BlackjackGame extends Game {
     @Override
     public void declareWinner() {
 
-        System.out.println("======Game Over=======");
+        System.out.println("\n======Game Over=======");
         
         System.out.println(player.getName() + "'s Final Total: "
         + player.getHand().getTotal());
