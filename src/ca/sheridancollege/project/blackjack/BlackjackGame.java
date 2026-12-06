@@ -44,12 +44,22 @@ public class BlackjackGame extends Game {
         System.out.println("Welcome to Blackjack!");
         dealInitialCards();
         System.out.println("Cards are dealt!");
-        System.out.println(player.getName() + " has a " + player.getHand().getCards().get(0)
-                + " and a " + player.getHand().getCards().get(1)
-                + "\nTotal: " + player.getHand().getTotal());
-        System.out.println(dealer.getName() + " has " + dealer.getHand().getCards().get(0)
-                + "and a [HIDDEN CARD]"
-                + "\nTotal: " + dealer.getHand().getTotal());
+        
+        System.out.println("\n--- " + player.getName() + "'s Hand ---");
+        
+        System.out.println(player.getHand().getCards().get(0));
+        System.out.println(player.getHand().getCards().get(1));
+
+        System.out.println("Player Total: " + player.getHand().getTotal());
+        
+        System.out.println("\n--- Dealer's Hand ---");
+
+        System.out.println(dealer.getHand().getCards().get(0));
+        System.out.println("[Hidden Card]");
+
+        System.out.println("Dealer Total: " + dealer.getHand().getTotal());
+
+  
         
         int playerTotal = player.getHand().getTotal();
         
@@ -70,7 +80,8 @@ public class BlackjackGame extends Game {
         }   
         
         while (player.getStatus() == PlayerStatus.ACTIVE) {
-
+            
+            System.out.println("\n--- Your Turn ---");
             System.out.println("Your total: "
                     + player.getHand().getTotal());
 
@@ -128,13 +139,14 @@ public class BlackjackGame extends Game {
         
     
         //Reveal dealer's second card
+        System.out.println("\n--- Dealer's Turn ---");
         System.out.println("Dealer reveals the hidden card:");
 
         for (Card card : dealer.getHand().getCards()) {
             System.out.println(card);
         }
 
-        System.out.println("Dealer total: "
+        System.out.println("Dealer's total: "
                 + dealer.getHand().getTotal());
 
         // Step 6: Check dealer's initial total
@@ -162,24 +174,30 @@ public class BlackjackGame extends Game {
     
     @Override
     public void declareWinner() {
-        System.out.println("======================");
-        System.out.println("Game Over");
-        System.out.println("======================");
+
+        System.out.println("======Game Over=======");
         
+        System.out.println(player.getName() + "'s Final Total: "
+        + player.getHand().getTotal());
+
+        System.out.println("Dealer's Final Total: "
+        + dealer.getHand().getTotal());
+
+        System.out.println("--------------------------------");
         if (player.getStatus() == PlayerStatus.BUST) {
-            System.out.println("Dealer wins.");
+            System.out.println("Dealer wins! Player busted.");
         } else if (dealer.getStatus() == PlayerStatus.BUST) {
-            System.out.println("Player wins.");
+            System.out.println("Player wins! Dealer busted.");
         }else if (dealer.getStatus() == PlayerStatus.BLACKJACK) {
             System.out.println("Dealer wins with Blackjack!");
         }else if (player.getStatus() == PlayerStatus.BLACKJACK) {
             System.out.println("Player wins with Blackjack!");
         }else if (player.hand.getTotal() > dealer.hand.getTotal()) {
-            System.out.println("Player wins");
+            System.out.println(player.getName()+"wins!");
         } else if (dealer.hand.getTotal() > player.hand.getTotal()) {
-            System.out.println("Dealer wins.");
+            System.out.println("Dealer wins!");
         } else {
-            System.out.println("It's a tie.");
+            System.out.println("It's a tie!");
         }
     }
 }
