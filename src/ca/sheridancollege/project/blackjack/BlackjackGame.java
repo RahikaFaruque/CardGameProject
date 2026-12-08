@@ -57,7 +57,7 @@ public class BlackjackGame extends Game {
         System.out.println(dealer.getHand().getCards().get(0));
         System.out.println("[Hidden Card]");
 
-        System.out.println("Dealer Total: " + dealer.getHand().getTotal());
+        //System.out.println("Dealer Total: " + dealer.getHand().getTotal());
 
   
         
@@ -138,16 +138,7 @@ public class BlackjackGame extends Game {
         }   
         
     
-        //Reveal dealer's second card
-        System.out.println("\n--- Dealer's Turn ---");
-        System.out.println("Dealer reveals the hidden card:");
 
-        for (Card card : dealer.getHand().getCards()) {
-            System.out.println(card);
-        }
-
-        System.out.println("Dealer's total: "
-                + dealer.getHand().getTotal());
 
         // Step 6: Check dealer's initial total
         if (dealer.getHand().getTotal() == 21) {
@@ -176,6 +167,23 @@ public class BlackjackGame extends Game {
     public void declareWinner() {
 
         System.out.println("\n======Game Over=======");
+        //Reveal dealer's second card
+        //System.out.println("\n--- Dealer's Turn ---");
+        System.out.println("Dealer reveals the hidden card:");
+
+        for (Card card : dealer.getHand().getCards()) {
+            System.out.println(card);
+        }
+        
+        System.out.println();
+        System.out.println("Player's cards: ");
+        for(Card card: player.getHand().getCards()){
+            System.out.println(card);
+        }
+        System.out.println();
+        
+        //System.out.println("Dealer's total: "
+               // + dealer.getHand().getTotal());
         
         System.out.println(player.getName() + "'s Final Total: "
         + player.getHand().getTotal());
@@ -193,7 +201,7 @@ public class BlackjackGame extends Game {
         }else if (player.getStatus() == PlayerStatus.BLACKJACK) {
             System.out.println("Player wins with Blackjack!");
         }else if (player.hand.getTotal() > dealer.hand.getTotal()) {
-            System.out.println(player.getName()+"wins!");
+            System.out.println(player.getName()+" wins!");
         } else if (dealer.hand.getTotal() > player.hand.getTotal()) {
             System.out.println("Dealer wins!");
         } else {
